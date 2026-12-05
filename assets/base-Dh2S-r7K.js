@@ -1,0 +1,1 @@
+function e(e,t){if(/^[a-z][a-z0-9+.-]*:/i.test(t))return t;let n=t.startsWith(`/`)?t:`/${t}`;return`${e.replace(/\/$/,``)}${n}`}function t(t){return e(`/library-data/`,t)}export{t};
