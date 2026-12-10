@@ -455,6 +455,324 @@
           ]
         }
       ]
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.set_artboard_listener",
+      "description": "Sets or clears the artboard listener callback. Rive `13.1.0` calls it only when a state machine is instantiated.",
+      "parameters": [
+        {
+          "name": "callback",
+          "doc": "The function to store as this listener, or `nil` to clear the stored one. Pass one or the other: leaving the argument out raises an error.",
+          "types": [
+            "function(self, event, data)",
+            "nil"
+          ],
+          "fields": [
+            {
+              "name": "self",
+              "doc": "The calling script instance.",
+              "types": [
+                "object"
+              ]
+            },
+            {
+              "name": "event",
+              "doc": "The event `onStateMachineInstantiated`, as a hash: compare it with `hash(\"onStateMachineInstantiated\")`, not a string.",
+              "types": [
+                "hash"
+              ]
+            },
+            {
+              "name": "data",
+              "doc": "The fields the event sets.",
+              "types": [
+                "table"
+              ],
+              "fields": [
+                {
+                  "name": "artboard",
+                  "doc": "Handle of the artboard; set on `onStateMachineInstantiated`.",
+                  "types": [
+                    "ArtboardHandle"
+                  ]
+                },
+                {
+                  "name": "stateMachine",
+                  "doc": "Handle of the instantiated state machine; set on `onStateMachineInstantiated`.",
+                  "types": [
+                    "StateMachineHandle"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "returnvalues": []
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.set_state_machine_listener",
+      "description": "Sets or clears the state machine listener callback. Rive `13.1.0` stores the callback but calls it for no event.",
+      "parameters": [
+        {
+          "name": "callback",
+          "doc": "The function to store as this listener, or `nil` to clear the stored one. Pass one or the other: leaving the argument out raises an error.",
+          "types": [
+            "function(self, event, data)",
+            "nil"
+          ],
+          "fields": [
+            {
+              "name": "self",
+              "doc": "The calling script instance.",
+              "types": [
+                "object"
+              ]
+            },
+            {
+              "name": "event",
+              "doc": "Rive `13.1.0` calls this callback for no event.",
+              "types": [
+                "hash"
+              ]
+            },
+            {
+              "name": "data",
+              "doc": "The fields the event sets.",
+              "types": [
+                "table"
+              ]
+            }
+          ]
+        }
+      ],
+      "returnvalues": []
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.set_view_model_instance_listener",
+      "description": "Sets or clears the view model instance listener callback.",
+      "parameters": [
+        {
+          "name": "callback",
+          "doc": "The function to store as this listener, or `nil` to clear the stored one. Pass one or the other: leaving the argument out raises an error.",
+          "types": [
+            "function(self, event, data)",
+            "nil"
+          ],
+          "fields": [
+            {
+              "name": "self",
+              "doc": "The calling script instance.",
+              "types": [
+                "object"
+              ]
+            },
+            {
+              "name": "event",
+              "doc": "One of `onViewModelInstanceViewModelNameReceived`, `onViewModelInstanceError`, `onViewModelDeleted`, `onViewModelDataReceived`, `onViewModelListSizeReceived`, `onViewModelListCleared`, as a hash: compare it with `hash(\"onViewModelInstanceViewModelNameReceived\")`, not a string.",
+              "types": [
+                "hash"
+              ]
+            },
+            {
+              "name": "data",
+              "doc": "The fields the event sets.",
+              "types": [
+                "table"
+              ],
+              "fields": [
+                {
+                  "name": "viewModel",
+                  "doc": "Handle of the view model instance; set on every event.",
+                  "types": [
+                    "ViewModelInstanceHandle"
+                  ]
+                },
+                {
+                  "name": "viewModelName",
+                  "doc": "Name of the instance's view model; set on `onViewModelInstanceViewModelNameReceived`.",
+                  "types": [
+                    "string"
+                  ]
+                },
+                {
+                  "name": "error",
+                  "doc": "Error message; set on `onViewModelInstanceError`.",
+                  "types": [
+                    "string"
+                  ]
+                },
+                {
+                  "name": "path",
+                  "doc": "Path of the property or list; set on `onViewModelDataReceived`, `onViewModelListSizeReceived` and `onViewModelListCleared`.",
+                  "types": [
+                    "string"
+                  ]
+                },
+                {
+                  "name": "type",
+                  "doc": "The property's `rive::DataType` as a number; set on `onViewModelDataReceived`.",
+                  "types": [
+                    "number"
+                  ]
+                },
+                {
+                  "name": "value",
+                  "doc": "The property's value; set on `onViewModelDataReceived` as a `boolean` for a boolean property, a `number` for a number, integer or color property, and a `string` for an enum or string property, and not set for any other property type.",
+                  "types": [
+                    "boolean",
+                    "number",
+                    "string"
+                  ]
+                },
+                {
+                  "name": "size",
+                  "doc": "Size of the list; set on `onViewModelListSizeReceived`.",
+                  "types": [
+                    "number"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "returnvalues": []
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.set_render_image_listener",
+      "description": "Sets or clears the render image listener callback. Rive `13.1.0` stores the callback but calls it for no event.",
+      "parameters": [
+        {
+          "name": "callback",
+          "doc": "The function to store as this listener, or `nil` to clear the stored one. Pass one or the other: leaving the argument out raises an error.",
+          "types": [
+            "function(self, event, data)",
+            "nil"
+          ],
+          "fields": [
+            {
+              "name": "self",
+              "doc": "The calling script instance.",
+              "types": [
+                "object"
+              ]
+            },
+            {
+              "name": "event",
+              "doc": "Rive `13.1.0` calls this callback for no event.",
+              "types": [
+                "hash"
+              ]
+            },
+            {
+              "name": "data",
+              "doc": "The fields the event sets.",
+              "types": [
+                "table"
+              ]
+            }
+          ]
+        }
+      ],
+      "returnvalues": []
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.set_audio_source_listener",
+      "description": "Sets or clears the audio source listener callback. Rive `13.1.0` stores the callback but calls it for no event.",
+      "parameters": [
+        {
+          "name": "callback",
+          "doc": "The function to store as this listener, or `nil` to clear the stored one. Pass one or the other: leaving the argument out raises an error.",
+          "types": [
+            "function(self, event, data)",
+            "nil"
+          ],
+          "fields": [
+            {
+              "name": "self",
+              "doc": "The calling script instance.",
+              "types": [
+                "object"
+              ]
+            },
+            {
+              "name": "event",
+              "doc": "Rive `13.1.0` calls this callback for no event.",
+              "types": [
+                "hash"
+              ]
+            },
+            {
+              "name": "data",
+              "doc": "The fields the event sets.",
+              "types": [
+                "table"
+              ]
+            }
+          ]
+        }
+      ],
+      "returnvalues": []
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.set_font_listener",
+      "description": "Sets or clears the font listener callback. Rive `13.1.0` stores the callback but calls it for no event.",
+      "parameters": [
+        {
+          "name": "callback",
+          "doc": "The function to store as this listener, or `nil` to clear the stored one. Pass one or the other: leaving the argument out raises an error.",
+          "types": [
+            "function(self, event, data)",
+            "nil"
+          ],
+          "fields": [
+            {
+              "name": "self",
+              "doc": "The calling script instance.",
+              "types": [
+                "object"
+              ]
+            },
+            {
+              "name": "event",
+              "doc": "Rive `13.1.0` calls this callback for no event.",
+              "types": [
+                "hash"
+              ]
+            },
+            {
+              "name": "data",
+              "doc": "The fields the event sets.",
+              "types": [
+                "table"
+              ]
+            }
+          ]
+        }
+      ],
+      "returnvalues": []
+    },
+    {
+      "type": "FUNCTION",
+      "name": "rive.debug_set_blit_mode",
+      "description": "Turns the extension's debug blit mode on or off. A debug toggle the extension leaves undocumented; its C++ calls it a mode where all bets are off.",
+      "parameters": [
+        {
+          "name": "enabled",
+          "doc": "`true` to turn blit mode on.",
+          "types": [
+            "boolean"
+          ]
+        }
+      ],
+      "returnvalues": []
     }
   ]
 }
