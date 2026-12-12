@@ -1,0 +1,1 @@
+export{t as fetchClient}from"./search-default-1hHBEeRD.js";
